@@ -13,6 +13,10 @@ test t: $(VIRTUAL_ENV)
 mypy: $(VIRTUAL_ENV)
 	@uv run mypy
 
+.PHONY: version
+version v:
+	@uv version --short
+
 
 VPART	?= minor
 

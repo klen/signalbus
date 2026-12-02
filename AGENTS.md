@@ -18,7 +18,8 @@ Packaged and locked with uv (`uv.lock` is committed).
   signal per test, so tests never share callback lists.
 - `pyproject.toml` — project metadata, dev dependency group, mypy/ruff/pytest
   config, `uv_build` backend.
-- `Makefile` — `test`/`t`, `mypy`, `release`/`minor`/`patch`/`major`.
+- `Makefile` — `test`/`t`, `mypy`, `version`/`v` (prints the version from
+  `pyproject.toml`), `release`/`minor`/`patch`/`major`.
 - `.pre-commit-config.yaml` — pre-commit-hooks plus local `uv-lock`,
   `ruff-format`, `mypy`, `ruff`, `pytest` hooks (pre-push stage only).
 - `.github/workflows/tests.yml` — ruff format/check + mypy + pytest on
