@@ -522,7 +522,7 @@ wheels = [
 
 [[package]]
 name = "signalbus"
-version = "0.2.5"
+version = "1.0.0"
 source = { editable = "." }
 
 [package.dev-dependencies]
