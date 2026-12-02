@@ -1,50 +1,58 @@
-[tool.poetry]
+[project]
 name = "signalbus"
 version = "0.2.5"
 description = "Simple and small library to broadcast signals with typing support"
-authors = ["Kirill Klenov <horneds@gmail.com>"]
+authors = [{ name = "Kirill Klenov", email = "horneds@gmail.com" }]
 license = "MIT"
 readme = "README.md"
 keywords = ["signal", "emit", "events", "broadcast"]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python",
-    "Topic :: Software Development :: Libraries",
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Libraries",
 ]
-homepage = "https://github.com/klen/signalbus"
+requires-python = ">=3.11,<4"
+dependencies = []
 
-[tool.poetry.dependencies]
-python = "^3.8"
-typing-extensions = {version = "*", python = "<3.10"}
+[project.urls]
+Homepage = "https://github.com/klen/signalbus"
+Repository = "https://github.com/klen/signalbus"
 
-[tool.poetry.group.dev.dependencies]
-ruff = "^0.0.259"
-black = "^23.1.0"
-pre-commit = "*"
-pytest = "^7.2.2"
-pytest-mypy = "^0.10.3"
-pytest-aio = "^1.5.0"
+[dependency-groups]
+dev = [
+  "mypy",
+  "pre-commit",
+  "pytest",
+  "pytest-aio",
+  "ruff",
+]
 
 [tool.pytest.ini_options]
-addopts = "-xsvl tests.py"
-
-[tool.black]
-line-length = 100
-target-version = ["py38", "py39", "py310", "py311"]
-preview = true
+addopts = "-xsvl"
+testpaths = ["tests"]
 
 [tool.mypy]
+strict = true
 packages = ["signalbus"]
 ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 100
-target-version = "py38"
+target-version = "py311"
 exclude = [".venv"]
 
+[tool.uv.build-backend]
+module-root = ""
+
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"

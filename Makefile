@@ -1,26 +1,27 @@
-VIRTUAL_ENV ?= env
+VIRTUAL_ENV ?= .venv
 
-$(VIRTUAL_ENV): pyproject.toml
-	@poetry install --with dev
-	@poetry run pre-commit install --hook-type pre-push
+$(VIRTUAL_ENV): pyproject.toml uv.lock
+	@uv sync --all-groups
+	@uv run pre-commit install --hook-type pre-push
 	@touch $(VIRTUAL_ENV)
 
 .PHONY: test
 test t: $(VIRTUAL_ENV)
-	@poetry run pytest
+	@uv run pytest
 
 .PHONY: mypy
 mypy: $(VIRTUAL_ENV)
-	@poetry run mypy
+	@uv run mypy
 
 
 VPART	?= minor
 
 .PHONY: release
-release:
-	@poetry version $(VPART)
-	@git commit -am "Bump version: `poetry version -s`"
-	@git tag `poetry version -s`
+release: $(VIRTUAL_ENV)
+	@$(eval VFROM := $(shell uv version --short))
+	@uv version --bump $(VPART) --no-sync
+	@git commit -am "Bump version: `uv version --short`"
+	@git tag `uv version --short`
 	@git checkout main
 	@git merge develop
 	@git checkout develop
