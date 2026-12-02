@@ -23,9 +23,10 @@ Packaged and locked with uv (`uv.lock` is committed).
 - `.pre-commit-config.yaml` — pre-commit-hooks plus local `uv-lock`,
   `ruff-format`, `mypy`, `ruff`, `pytest` hooks (pre-push stage only).
 - `.github/workflows/tests.yml` — ruff format/check + mypy + pytest on
-  Python 3.11-3.15.
+  Python 3.11-3.15. It is also `workflow_call`-able.
 - `.github/workflows/publish.yml` — runs on any tag push (tags are created by
-  `make release`): `uv build && uv publish` with `PYPI_TOKEN`.
+  `make release`). It calls `tests.yml` as a reusable workflow and publishes only
+  when those pass: `uv build && uv publish` with `PYPI_TOKEN`.
 
 ## Repo conventions
 
